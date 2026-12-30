@@ -30,11 +30,10 @@ h2{font-size:16px;margin:8px 0 10px}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#1c1d21;border-radius:18px 18px 0 0;padding:10px 18px 16px}
 .dimbg{position:absolute;inset:0;background:rgba(0,0,0,.55)}.so{display:flex;align-items:center;min-height:48px;border-top:1px solid #2a2b30}
 
-html,body{height:100%;overflow:hidden}body{padding:0!important}#fit{position:absolute;top:0;left:50%;transform-origin:50% 0;display:flex;gap:28px;align-items:flex-start;padding:14px 20px}
-.info{width:220px;flex:none;padding-top:22px}.info h1{font-size:26px;margin:0 0 4px}.info .nm2{font-size:17px;font-weight:600;margin:0 0 14px}.info p{font-size:13.5px;color:#555;line-height:1.55;margin:0 0 10px}
-.g{display:flex!important;gap:20px;width:max-content;margin:0!important}.g>div{width:360px}
-.ph{height:var(--ph,600px);min-height:0!important;overflow-y:auto;scrollbar-width:thin}.cap{font-size:15px!important}</style></head><body>
-<div id="fit"><div class="info"><h1>C안</h1><p class="nm2">대표 줄 + 더보기</p><p>배지 없는 줄을 대표로 보여 주고 나머지는 더보기</p><p>왼쪽 일반 사례: 극장판 원피스 1기<br>오른쪽 극단 사례: 가상 데이터</p><p>탭·회색 글씨·더보기를 누르면 바뀌고, 화면 안은 위아래로 넘겨 봄</p></div>
+html,body{height:100%;overflow:hidden;background:#191919}body{padding:0!important}#fit{height:100%}
+.g{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;height:100%;margin:0!important}.g>div{height:100%;min-width:0}
+.cap,.cs{display:none!important}.ph{height:100%;min-height:0!important;overflow-y:auto;scrollbar-width:thin;border-radius:14px!important}</style></head><body>
+<div id="fit">
 <div class="g" id="g"></div></div>
 <script>{
 
@@ -132,5 +131,4 @@ render()}
 
 mk('극단 사례',' ','more',1,false,['정액제','g']);
 }</script>
-<script>{const fit=document.getElementById('fit');const doFit=()=>{const W=document.documentElement.clientWidth,H=document.documentElement.clientHeight;fit.style.transform='translateX(-50%)';const k=Math.min(1,W/fit.scrollWidth);const ph=Math.max(380,H/k-64);document.documentElement.style.setProperty('--ph',ph+'px');const k2=Math.min(k,H/fit.scrollHeight);fit.style.transform='translateX(-50%) scale('+k2+')'};addEventListener('resize',doFit);new ResizeObserver(doFit).observe(document.documentElement);doFit();}</script>
 </body></html>
