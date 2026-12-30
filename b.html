@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보러가기 시안 B</title>
+<meta name="claude:search" content="작품 상세 보러가기 영역의 B안(접고 최저가) 화면 시안. 왼쪽은 실제 작품 일반 사례, 오른쪽은 바로가기가 많은 가상 극단 사례를 나란히 놓고 탭·더보기를 눌러 본다. 어두운 휴대폰 화면 모양 카드 두 개.">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#f4f5f7;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;padding:16px}
+h1{font-size:18px;margin:0 0 4px}.lead{font-size:13px;color:#666;margin:0 0 18px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,360px));gap:22px;margin-bottom:28px}
+h2{font-size:16px;margin:8px 0 10px}
+.cap{font-size:15px;font-weight:600;color:#222;margin:0 0 2px 4px}
+.cs{display:none}
+.ph{background:#0f0f10;border-radius:20px;padding:18px 14px 14px;color:#f2f2f2;font-size:13px;box-sizing:border-box;line-height:1.4;min-height:420px;position:relative}
+.ph div{box-sizing:border-box}
+.tb{display:flex;border-bottom:1px solid #26262a;margin:0 -14px 10px;padding:0 14px}
+.ti{flex:1;text-align:center;color:#7d7d82;font-size:13.5px;padding:9px 0;position:relative;cursor:pointer}
+.ti.on{color:#fff;font-weight:500}.ti.on::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#fff}
+.card{background:#18191d;border-radius:12px;margin-bottom:6px;padding:0 10px 0 12px}
+.r{display:flex;align-items:center;gap:10px;min-height:56px}.r.s{min-height:46px;border-top:1px solid #24262c}
+.lg{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex:none}
+.sp{width:32px;flex:none}.mid{flex:1;min-width:0}.mr{display:flex;align-items:center;gap:4px}
+.nm{font-size:14.5px;color:#fff;white-space:nowrap}
+.sm{font-size:13px;color:#c3c6d1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.sm.dim{color:#7d7d82;font-size:12px}.sm b{color:#8fa8ff;font-weight:500}
+.at{flex:1;display:flex;gap:4px;min-width:0}
+.chip{background:#353535;color:#b6b6b6;font-size:10px;line-height:14px;border-radius:9px;padding:2px 8px;white-space:nowrap;flex:none}
+.go{background:#3d63ff;color:#fff;border-radius:8px;height:34px;min-width:74px;padding:0 10px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:500;white-space:nowrap;flex:none;cursor:pointer}
+.go.g2{background:#262a36;color:#c9d4ff}.go.gr{background:#2a2c33;color:#d9dcf0}
+.ex{border-top:1px solid #24262c;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:#c3c6d1;cursor:pointer;margin:0 -10px 0 -12px}.ex b{color:#8fa8ff;font-weight:500}
+.lr{display:flex;align-items:center;gap:12px;min-height:56px;padding:4px;cursor:pointer}.lr.s{min-height:42px;padding-left:48px}
+.pr{font-size:14.5px;color:#fff;font-weight:500;white-space:nowrap}.pr.l{font-size:13.5px;color:#c9cbd3;font-weight:400}
+.ar{color:#55565c;font-size:16px}.opt{font-size:13.5px;color:#c9cbd3;flex:1}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1c1d21;border-radius:18px 18px 0 0;padding:10px 18px 16px}
+.dimbg{position:absolute;inset:0;background:rgba(0,0,0,.55)}.so{display:flex;align-items:center;min-height:48px;border-top:1px solid #2a2b30}
+
+html,body{height:100%;overflow:hidden}body{padding:0!important}#fit{position:absolute;left:0;top:0;transform-origin:0 0;padding:14px 16px}
+.g{display:flex!important;gap:20px;width:max-content;margin:0!important}.g>div{width:360px}
+.ph{height:620px;min-height:0!important;overflow-y:auto;scrollbar-width:thin}
+h1{font-size:18px!important;margin:0 0 4px!important}.lead{margin:0 0 12px!important}.cap{font-size:15px!important}</style></head><body>
+<div id="fit"><h1>B안 · 접고 최저가</h1>
+<p class="lead">왼쪽 일반 사례(극장판 원피스 1기) · 오른쪽 극단 사례(가상 데이터). 탭·회색 글씨·더보기를 누르면 바뀜, 화면 안은 위아래로 넘겨 봄</p>
+<div class="g" id="g"></div></div>
+<script>{
+
+const P={'쿠팡플레이':['#fff','#1a73e8','▶'],'웨이브':['#1a5cff','#fff','W'],'라프텔':['#816bff','#fff','L'],'Apple TV':['#1c1c1e','#fff','tv'],'티빙':['#ff153c','#fff','T'],'넷플릭스':['#000','#e50914','N'],'왓챠':['#ff0558','#fff','W']};
+const lg=n=>{const[b,c,t]=P[n];return `<div class="lg" style="background:${b};color:${c}">${t}</div>`};
+const D={'정액제':[['라프텔',[[['자막'],0],[['더빙'],0]]],['왓챠',[[[],0]]],['웨이브',[[['자막'],0],[['더빙'],0]]],['티빙',[[[],0]]]],
+'무료':[],
+'대여':[['라프텔',[[['자막'],1000],[['더빙'],1000]]],['왓챠',[[[],1540]]],['웨이브',[[['자막'],1000],[['더빙'],1000]]]],
+'구매':[]};
+const won=n=>n.toLocaleString('ko-KR')+'원';const lab=p=>p?won(p):'바로보기';
+const chips=x=>x.map(c=>`<span class="chip">${c}</span>`).join('');
+const labs=v=>[...new Set(v.flatMap(x=>x[0]))];
+const C=[['1·2번 — 세 층 카드 + 버튼에 가격','제일 괜찮다고 한 펼쳐 두기 (3~7번은 데이터만 바꾼 것)','expand'],
+['8번 — 접힘, 버튼 최저가~','이름 아래 회색 구분값, 버튼은 가장 싼 가격','minp'],
+['9A번 — 접힘, 없으면 칩 순서 첫 줄','버튼 = 구분값 없는 줄, 없으면 첫 칩 줄','pa'],
+['9B번 — 접힘, 없으면 선택만','구분값 없는 줄이 없으면 선택 ▾','pb'],
+['10·12번 — 깔끔한 접힘','로고·이름·버튼 + 회색 한 줄','clean'],
+['11A번 — 토스식 아래 시트','파란 버튼 없이 행 누름, 여러 개면 시트','ta'],
+['11B번 — 토스식 글자 행','파란 버튼 없이 들여쓴 글자 행','tb'],
+['13번 — 일반판 버튼 + 더보기 (지금 후보)','일반판 버튼 하나, 카드 아래 더보기','more']];
+function mk(t,s,m,ci,initOpen,startTab){const g=document.getElementById(startTab[1]);startTab=startTab[0];const el=document.createElement('div');el.innerHTML=`<p class="cap">${t}</p><p class="cs">${s}</p><div class="ph" id="ph${ci}"></div>`;g.appendChild(el);
+let tab=startTab,open=initOpen?{0:true}:{},sheet=(initOpen&&m==='ta')?0:null;
+function render(){const ph=document.getElementById('ph'+ci);
+let h=`<div style="font-size:16px;font-weight:500;color:#fff;margin-bottom:10px">보러가기</div><div class="tb">${Object.keys(D).map(k=>`<div class="ti${k===tab?' on':''}" data-t="${k}">${k}<span style="color:#5b7cff;margin-left:3px;font-weight:500">${m==='expand'?D[k].reduce((a,[,v])=>a+v.length,0):D[k].length}</span></div>`).join('')}</div>`;
+h+=D[tab].map(([n,v],k)=>{const o=open[k];const pi=v.findIndex(x=>!x[0].length);
+if(m==='expand')return `<div class="card">${v.map(([x,p],i)=>`<div class="r${i?' s':''}">${i?'<div class="sp"></div>':lg(n)}<div class="mid mr">${i?'':`<span class="nm">${n}</span>`}${chips(x)}</div><div class="go">${lab(p)}</div></div>`).join('')}</div>`;
+if(m==='ta'||m==='tb'){let mi=pi<0?0:pi;
+ if(m==='ta'){const ps=v.map(x=>x[1]).filter(Boolean),mn=ps.length?Math.min(...ps):0;return `<div class="lr tg" data-k="${k}">${lg(n)}<div class="mid"><div class="nm">${n}</div>${v.length>1?`<div class="sm dim">${labs(v).join(' · ')}</div>`:''}</div><span class="pr">${v.length>1?(mn?won(mn)+(ps.every(p=>p===mn)?'':'~'):'바로보기'):lab(v[0][1])}</span><span class="ar">›</span></div>`}
+ const main=v[mi],rest=v.filter((_,i)=>i!==mi);return `<div style="border-bottom:1px solid #1d1e22;margin-bottom:4px"><div class="lr">${lg(n)}<div class="mid"><div class="nm">${n}</div>${main[0].length?`<div class="sm dim">${main[0].join(' · ')}</div>`:''}</div><span class="pr">${lab(main[1])}</span><span class="ar">›</span></div>${rest.map(([x,p])=>`<div class="lr s"><span class="opt">${x.join(' · ')||'구분 없음'}</span><span class="pr l">${lab(p)}</span><span class="ar">›</span></div>`).join('')}</div>`}
+if(v.length===1)return `<div class="card"><div class="r">${lg(n)}<div class="mid"><div class="nm">${n}</div></div><div class="go">${lab(v[0][1])}</div></div></div>`;
+let mi=pi>=0?pi:((m==='pb')?-1:0);
+const subs=o?v.filter((_,i)=>m!=='more'||i!==mi).map(([x,p])=>`<div class="r s"><div class="sp"></div><div class="at">${chips(x)}</div><div class="go${m==='more'?' g2':''}">${lab(p)}</div></div>`).join(''):'';
+if(m==='more'){const main=v[mi],rest=v.filter((_,i)=>i!==mi);return `<div class="card"><div class="r">${lg(n)}<div class="mid mr"><span class="nm">${n}</span>${chips(main[0])}</div><div class="go">${lab(main[1])}</div></div>${subs}<div class="ex tg" data-k="${k}">${o?'<b>접기 ▴</b>':`${labs(rest).join(' · ')} <b>더보기 ▾</b>`}</div></div>`}
+let btn,sub;
+if(m==='minp'){const ps=v.map(x=>x[1]).filter(Boolean),mn=ps.length?Math.min(...ps):0;btn=o?'':`<div class="go">${mn?won(mn)+(ps.every(p=>p===mn)?'':'~'):'바로보기'}</div>`;sub=`<div class="sm dim tg" data-k="${k}">${o?'접기 ▴':labs(v).join(' · ')+' ▾'}</div>`;return `<div class="card"><div class="r">${lg(n)}<div class="mid"><div class="nm">${n}</div>${sub}</div>${btn}</div>${subs}</div>`}
+if(m==='clean'){btn=o?'':`<div class="go">${lab(v[mi][1])}</div>`;sub=`<div class="sm tg" data-k="${k}">${o?'<b>접기 ▴</b>':labs(v).join(' · ')+' <b>▾</b>'}</div>`;return `<div class="card"><div class="r">${lg(n)}<div class="mid"><div class="nm">${n}</div>${sub}</div>${btn}</div>${subs}</div>`}
+const others=v.filter((_,i)=>i!==mi);const mc=mi>=0&&v[mi][0].length&&!o?chips(v[mi][0]):'';
+btn=o?'':(mi>=0?`<div class="go">${lab(v[mi][1])}</div>`:`<div class="go gr tg" data-k="${k}">선택 ▾</div>`);
+sub=`<div class="sm dim tg" data-k="${k}">${o?'접기 ▴':(mi>=0?'+ ':'')+labs(others).join(' · ')+' ▾'}</div>`;
+return `<div class="card"><div class="r">${lg(n)}<div class="mid"><div class="mr"><span class="nm">${n}</span>${mc}</div>${sub}</div>${btn}</div>${subs}</div>`}).join('');
+if(sheet!==null){const [n,v]=D[tab][sheet];h+=`<div class="dimbg" id="dm${ci}"></div><div class="sheet"><div style="width:34px;height:4px;border-radius:2px;background:#3a3b40;margin:0 auto 12px"></div><div style="font-size:15.5px;font-weight:500;color:#fff;margin-bottom:8px">${n}에서 어떻게 볼까요?</div>${v.map(([x,p])=>`<div class="so"><span class="opt">${x.join(' · ')||'구분 없음'}</span><span class="pr l">${lab(p)}</span><span class="ar">›</span></div>`).join('')}</div>`}
+ph.innerHTML=h;
+ph.querySelectorAll('.ti').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;open={};sheet=null;render()}));
+ph.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;if(m==='ta'){if(D[tab][k][1].length>1)sheet=k}else open[k]=!open[k];render()}));
+const dm=document.getElementById('dm'+ci);if(dm)dm.addEventListener('click',()=>{sheet=null;render()});}
+render()}
+
+mk('일반 사례',' ','minp',0,false,['정액제','g']);
+}</script>
+<script>{
+
+const P={'쿠팡플레이':['#fff','#1a73e8','▶'],'웨이브':['#1a5cff','#fff','W'],'라프텔':['#816bff','#fff','L'],'Apple TV':['#1c1c1e','#fff','tv'],'티빙':['#ff153c','#fff','T'],'넷플릭스':['#000','#e50914','N']};
+const lg=n=>{const[b,c,t]=P[n];return `<div class="lg" style="background:${b};color:${c}">${t}</div>`};
+const D={'정액제':[['쿠팡플레이',[[['자막'],0],[['더빙'],0],[['자막','4K'],0],[['더빙','4K'],0],[['화면해설'],0],[['가치봄'],0]]],['웨이브',[[[],0],[['리마스터링'],0],[['가치봄'],0]]],['티빙',[[['자막'],0],[['더빙'],0]]],['넷플릭스',[[[],0]]]],
+'무료':[['티빙',[[['자막'],0],[['더빙'],0]]],['라프텔',[[['자막'],0],[['더빙'],0]]]],
+'대여':[['쿠팡플레이',[[['자막'],5500],[['더빙'],5500],[['자막','4K'],8200],[['더빙','4K'],8200],[['수어'],5500]]],['웨이브',[[[],4400],[['리마스터링'],6600],[['가치봄'],4400]]],['라프텔',[[['자막'],3000],[['더빙'],3500]]],['Apple TV',[[[],4000]]]],
+'구매':[['쿠팡플레이',[[['자막'],10800],[['더빙'],10800],[['자막','4K'],16500],[['더빙','4K'],16500]]],['웨이브',[[[],9000],[['리마스터링'],13000]]],['라프텔',[[['자막'],6500],[['더빙'],6500]]],['Apple TV',[[[],16500]]]]};
+const won=n=>n.toLocaleString('ko-KR')+'원';const lab=p=>p?won(p):'바로보기';
+const chips=x=>x.map(c=>`<span class="chip">${c}</span>`).join('');
+const labs=v=>[...new Set(v.flatMap(x=>x[0]))];
+const C=[['1·2번 — 세 층 카드 + 버튼에 가격','제일 괜찮다고 한 펼쳐 두기 (3~7번은 데이터만 바꾼 것)','expand'],
+['8번 — 접힘, 버튼 최저가~','이름 아래 회색 구분값, 버튼은 가장 싼 가격','minp'],
+['9A번 — 접힘, 없으면 칩 순서 첫 줄','버튼 = 구분값 없는 줄, 없으면 첫 칩 줄','pa'],
+['9B번 — 접힘, 없으면 선택만','구분값 없는 줄이 없으면 선택 ▾','pb'],
+['10·12번 — 깔끔한 접힘','로고·이름·버튼 + 회색 한 줄','clean'],
+['11A번 — 토스식 아래 시트','파란 버튼 없이 행 누름, 여러 개면 시트','ta'],
+['11B번 — 토스식 글자 행','파란 버튼 없이 들여쓴 글자 행','tb'],
+['13번 — 일반판 버튼 + 더보기 (지금 후보)','일반판 버튼 하나, 카드 아래 더보기','more']];
+function mk(t,s,m,ci,initOpen,startTab){const g=document.getElementById(startTab[1]);startTab=startTab[0];const el=document.createElement('div');el.innerHTML=`<p class="cap">${t}</p><p class="cs">${s}</p><div class="ph" id="ph${ci}"></div>`;g.appendChild(el);
+let tab=startTab,open=initOpen?{0:true}:{},sheet=(initOpen&&m==='ta')?0:null;
+function render(){const ph=document.getElementById('ph'+ci);
+let h=`<div style="font-size:16px;font-weight:500;color:#fff;margin-bottom:10px">보러가기</div><div class="tb">${Object.keys(D).map(k=>`<div class="ti${k===tab?' on':''}" data-t="${k}">${k}<span style="color:#5b7cff;margin-left:3px;font-weight:500">${m==='expand'?D[k].reduce((a,[,v])=>a+v.length,0):D[k].length}</span></div>`).join('')}</div>`;
+h+=D[tab].map(([n,v],k)=>{const o=open[k];const pi=v.findIndex(x=>!x[0].length);
+if(m==='expand')return `<div class="card">${v.map(([x,p],i)=>`<div class="r${i?' s':''}">${i?'<div class="sp"></div>':lg(n)}<div class="mid mr">${i?'':`<span class="nm">${n}</span>`}${chips(x)}</div><div class="go">${lab(p)}</div></div>`).join('')}</div>`;
+if(m==='ta'||m==='tb'){let mi=pi<0?0:pi;
+ if(m==='ta'){const ps=v.map(x=>x[1]).filter(Boolean),mn=ps.length?Math.min(...ps):0;return `<div class="lr tg" data-k="${k}">${lg(n)}<div class="mid"><div class="nm">${n}</div>${v.length>1?`<div class="sm dim">${labs(v).join(' · ')}</div>`:''}</div><span class="pr">${v.length>1?(mn?won(mn)+(ps.every(p=>p===mn)?'':'~'):'바로보기'):lab(v[0][1])}</span><span class="ar">›</span></div>`}
+ const main=v[mi],rest=v.filter((_,i)=>i!==mi);return `<div style="border-bottom:1px solid #1d1e22;margin-bottom:4px"><div class="lr">${lg(n)}<div class="mid"><div class="nm">${n}</div>${main[0].length?`<div class="sm dim">${main[0].join(' · ')}</div>`:''}</div><span class="pr">${lab(main[1])}</span><span class="ar">›</span></div>${rest.map(([x,p])=>`<div class="lr s"><span class="opt">${x.join(' · ')||'구분 없음'}</span><span class="pr l">${lab(p)}</span><span class="ar">›</span></div>`).join('')}</div>`}
+if(v.length===1)return `<div class="card"><div class="r">${lg(n)}<div class="mid"><div class="nm">${n}</div></div><div class="go">${lab(v[0][1])}</div></div></div>`;
+let mi=pi>=0?pi:((m==='pb')?-1:0);
+const subs=o?v.filter((_,i)=>m!=='more'||i!==mi).map(([x,p])=>`<div class="r s"><div class="sp"></div><div class="at">${chips(x)}</div><div class="go${m==='more'?' g2':''}">${lab(p)}</div></div>`).join(''):'';
+if(m==='more'){const main=v[mi],rest=v.filter((_,i)=>i!==mi);return `<div class="card"><div class="r">${lg(n)}<div class="mid mr"><span class="nm">${n}</span>${chips(main[0])}</div><div class="go">${lab(main[1])}</div></div>${subs}<div class="ex tg" data-k="${k}">${o?'<b>접기 ▴</b>':`${labs(rest).join(' · ')} <b>더보기 ▾</b>`}</div></div>`}
+let btn,sub;
+if(m==='minp'){const ps=v.map(x=>x[1]).filter(Boolean),mn=ps.length?Math.min(...ps):0;btn=o?'':`<div class="go">${mn?won(mn)+(ps.every(p=>p===mn)?'':'~'):'바로보기'}</div>`;sub=`<div class="sm dim tg" data-k="${k}">${o?'접기 ▴':labs(v).join(' · ')+' ▾'}</div>`;return `<div class="card"><div class="r">${lg(n)}<div class="mid"><div class="nm">${n}</div>${sub}</div>${btn}</div>${subs}</div>`}
+if(m==='clean'){btn=o?'':`<div class="go">${lab(v[mi][1])}</div>`;sub=`<div class="sm tg" data-k="${k}">${o?'<b>접기 ▴</b>':labs(v).join(' · ')+' <b>▾</b>'}</div>`;return `<div class="card"><div class="r">${lg(n)}<div class="mid"><div class="nm">${n}</div>${sub}</div>${btn}</div>${subs}</div>`}
+const others=v.filter((_,i)=>i!==mi);const mc=mi>=0&&v[mi][0].length&&!o?chips(v[mi][0]):'';
+btn=o?'':(mi>=0?`<div class="go">${lab(v[mi][1])}</div>`:`<div class="go gr tg" data-k="${k}">선택 ▾</div>`);
+sub=`<div class="sm dim tg" data-k="${k}">${o?'접기 ▴':(mi>=0?'+ ':'')+labs(others).join(' · ')+' ▾'}</div>`;
+return `<div class="card"><div class="r">${lg(n)}<div class="mid"><div class="mr"><span class="nm">${n}</span>${mc}</div>${sub}</div>${btn}</div>${subs}</div>`}).join('');
+if(sheet!==null){const [n,v]=D[tab][sheet];h+=`<div class="dimbg" id="dm${ci}"></div><div class="sheet"><div style="width:34px;height:4px;border-radius:2px;background:#3a3b40;margin:0 auto 12px"></div><div style="font-size:15.5px;font-weight:500;color:#fff;margin-bottom:8px">${n}에서 어떻게 볼까요?</div>${v.map(([x,p])=>`<div class="so"><span class="opt">${x.join(' · ')||'구분 없음'}</span><span class="pr l">${lab(p)}</span><span class="ar">›</span></div>`).join('')}</div>`}
+ph.innerHTML=h;
+ph.querySelectorAll('.ti').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;open={};sheet=null;render()}));
+ph.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;if(m==='ta'){if(D[tab][k][1].length>1)sheet=k}else open[k]=!open[k];render()}));
+const dm=document.getElementById('dm'+ci);if(dm)dm.addEventListener('click',()=>{sheet=null;render()});}
+render()}
+
+mk('극단 사례',' ','minp',1,false,['정액제','g']);
+}</script>
+<script>{const fit=document.getElementById('fit');const doFit=()=>{fit.style.transform='none';const W=document.documentElement.clientWidth,H=document.documentElement.clientHeight;const k=Math.min(1,W/fit.scrollWidth,H/fit.scrollHeight);fit.style.transform='scale('+k+')'};addEventListener('resize',doFit);new ResizeObserver(doFit).observe(document.documentElement);doFit();}</script>
+</body></html>
