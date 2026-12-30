@@ -4,7 +4,7 @@
 h1{font-size:18px;margin:0 0 4px}.lead{font-size:13px;color:#666;margin:0 0 18px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,360px));gap:22px;margin-bottom:28px}
 h2{font-size:16px;margin:8px 0 10px}
-.cap{font-size:13.5px;font-weight:600;color:#222;margin:0 0 2px 4px}
+.cap{font-size:15px;font-weight:600;color:#222;margin:0 0 2px 4px}
 .cs{display:none}
 .ph{background:#0f0f10;border-radius:20px;padding:18px 14px 14px;color:#f2f2f2;font-size:13px;box-sizing:border-box;line-height:1.4;min-height:500px;position:relative}
 .ph div{box-sizing:border-box}
@@ -30,10 +30,8 @@ h2{font-size:16px;margin:8px 0 10px}
 .dimbg{position:absolute;inset:0;background:rgba(0,0,0,.55)}.so{display:flex;align-items:center;min-height:48px;border-top:1px solid #2a2b30}
 </style></head><body>
 <h1>보러가기 시안 3개 · 극단 사례 (가상 데이터, 한 OTT 최대 6줄)</h1>
-<p class="lead">탭(정액제·무료·대여·구매)을 누르면 바뀜. B는 회색 글씨, C는 더보기를 누르면 펼쳐짐</p>
-<h2>A. 펼쳐 두기</h2><div class="g" id="g1"></div>
-<h2>B. 접고 최저가</h2><div class="g" id="g8"></div>
-<h2>C. 대표 줄 + 더보기</h2><div class="g" id="g13"></div>
+<p class="lead">시안마다 화면 하나. 위 탭(정액제·무료·대여·구매)을 누르면 바뀜. B는 회색 글씨, C는 더보기를 누르면 펼쳐짐</p>
+<div class="g" id="g"></div>
 <script>{
 const P={'쿠팡플레이':['#fff','#1a73e8','▶'],'웨이브':['#1a5cff','#fff','W'],'라프텔':['#816bff','#fff','L'],'Apple TV':['#1c1c1e','#fff','tv'],'티빙':['#ff153c','#fff','T'],'넷플릭스':['#000','#e50914','N']};
 const lg=n=>{const[b,c,t]=P[n];return `<div class="lg" style="background:${b};color:${c}">${t}</div>`};
@@ -78,6 +76,6 @@ ph.querySelectorAll('.ti').forEach(b=>b.addEventListener('click',()=>{tab=b.data
 ph.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;if(m==='ta'){if(D[tab][k][1].length>1)sheet=k}else open[k]=!open[k];render()}));
 const dm=document.getElementById('dm'+ci);if(dm)dm.addEventListener('click',()=>{sheet=null;render()});}
 render()}
-[['g1','expand'],['g8','minp'],['g13','more']].forEach(([gid,m],j)=>['정액제','대여','구매'].forEach((tb,i)=>mk(tb+' 탭',' ',m,j*10+i,false,[tb,gid])));
+[['A. 펼쳐 두기','expand'],['B. 접고 최저가','minp'],['C. 대표 줄 + 더보기','more']].forEach(([t,m],j)=>mk(t,' ',m,j,false,['정액제','g']));
 const only=new URLSearchParams(location.search).get('only');if(only){document.querySelectorAll('h1,.lead').forEach(e=>e.style.display='none');document.querySelectorAll('.g').forEach(g=>{if(g.id!==only){g.style.display='none';g.previousElementSibling.style.display='none'}})}
 }</script></body></html>
