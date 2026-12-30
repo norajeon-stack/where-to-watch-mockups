@@ -43,6 +43,7 @@ const D={'정액제':[['라프텔',[[['자막'],0],[['더빙'],0]]],['왓챠',[[
 '무료':[],
 '대여':[['라프텔',[[['자막'],1000],[['더빙'],1000]]],['왓챠',[[[],1540]]],['웨이브',[[['자막'],1000],[['더빙'],1000]]]],
 '구매':[]};
+const ORD=['넷플릭스','티빙','쿠팡플레이','디즈니+','웨이브','라프텔','왓챠','Apple TV','프라임 비디오'];Object.values(D).forEach(a=>a.sort((x,y)=>ORD.indexOf(x[0])-ORD.indexOf(y[0])));
 const won=n=>n.toLocaleString('ko-KR')+'원';const lab=p=>p?won(p):'바로보기';
 const chips=x=>x.map(c=>`<span class="chip">${c}</span>`).join('');
 const labs=v=>[...new Set(v.flatMap(x=>x[0]))];
